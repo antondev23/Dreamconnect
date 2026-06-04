@@ -1,0 +1,123 @@
+<?php
+session_start();
+if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
+    header('Location: index.php');
+    exit();
+}
+
+require_once 'models/conexion.php';
+require_once 'funciones.php';
+
+
+
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamConnect - admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button id="accessibility-btn" aria-label="Abrir menú de accesibilidad">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 16 16"><path fill="#fff" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0m0 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m3.974 4.342a.5.5 0 0 1-.233.596l-.083.036L9 6.86v2.559l.974 2.923a.5.5 0 0 1-.233.596l-.083.036a.5.5 0 0 1-.596-.233l-.036-.083l-1-3L8 9.5l-.026.158l-1 3a.5.5 0 0 1-.97-.228l.022-.088L7 9.416V6.86l-2.658-.886a.5.5 0 0 1 .228-.97l.088.022L7.583 6h.833l2.926-.974a.5.5 0 0 1 .632.316M8 3a1 1 0 1 1 0 2a1 1 0 0 1 0-2"/></svg>
+            </button>
+
+            <!-- Modal de accesibilidad -->
+            <div id="accessibility-modal" aria-hidden="true">
+            <div class="modal-content">
+                <h2 class="text">Opciones de accesibilidad</h2>
+                <button class="text-white" onclick="accessibility.increaseFont()">Aumentar letra</button>
+                <button class="text-white" onclick="accessibility.decreaseFont()">Disminuir letra</button>
+                <button class="text-white" onclick="accessibility.toggleGrayscale()">Escala de grises</button>
+                <button class="text-white" onclick="accessibility.toggleInvert()">Blanco y negro</button>
+                <button class="text-white" onclick="accessibility.toggleContrast()">Alto contraste</button>
+                <button class="text-white" onclick="accessibility.reset()">Restablecer</button>
+                <button class="text-white" onclick="accessibility.closeModal()">Cerrar</button>
+            </div>
+        </div>
+<script src="accessibility.js"></script>
+<nav class="navbar navbar-expand-lg justify-content-center navbar-dark ">
+  <div class="container-fluid justify-content-center">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav text-center "> 
+        <li class="nav-item my-2 "> 
+          <a href="admin.php" class="nav-link d-flex align-items-center text-white">
+            <?php
+            $imagen = getImagen($pdo);
+            if ($imagen) {
+                echo "<img id='perfil-img' src='{$imagen}' alt='' class='img-fluid rounded-circle'>";
+            } else {
+                echo "<img src='https://res.cloudinary.com/dqd65syro/image/upload/v1743429982/samples/man-portrait.jpg' alt='' class='img-fluid w-25 rounded-circle'>";
+            }
+            ?>
+            Administrador
+          </a>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+        <a class="text-decoration-none text-white" href="cerrar-sesion.php">Cerrar sesion</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                        <div class="p-5 mb-4 bg-body-tertiary rounded-3">
+                            <div class="container-fluid py-5">
+                                <h1 class="display-5 fw-bold"># de usuarios registrados</h1>
+                                <p class="col-md-8 fs-4">
+                                    <?php
+                                    $count = countUsers($pdo);
+                                    echo $count;
+                                    ?>
+                                </p>
+                                <a class="btn btn-primary" href="./administrador/adminUsers.php">Ver todos</a>
+                            </div>
+                        </div>
+
+                        <div class="row align-items-md-stretch">
+                            <div class="col-md-6">
+                                <div class="h-100 p-5 text-bg-dark rounded-3">
+                                <h2># de posts publicados</h2>
+                                <p class="fs-4">
+                                    <?php
+                                    $count = countPosts($pdo);
+                                    echo $count;
+                                    ?>
+                                </p>
+                                <a href="administrador/posts.php" class="btn btn-outline-secondary" type="button">Ver todos</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+                                <h2># de contactos recibidos</h2>
+                                <p>
+                                    <?php
+                                    $count = countPqr($pdo);
+                                    echo $count;
+                                    ?>
+                                </p>
+                                <a class="btn btn-outline-secondary" type="button" href="./administrador/informes.php">Ver todos</a>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
